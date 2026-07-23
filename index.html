@@ -179,39 +179,6 @@
       }
     }
 
-    .fallback-link {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 100%;
-      min-height: 48px;
-      padding: 12px 14px;
-      border: 1px solid rgba(255, 200, 87, 0.60);
-      border-radius: 10px;
-      background: linear-gradient(105deg, var(--sun-bright), var(--sun-deep) 54%, var(--moon-blue));
-      box-shadow: 0 12px 30px rgba(240, 141, 19, 0.17);
-      color: #05070c;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 900;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-    }
-
-    .fallback-link:hover {
-      filter: brightness(1.08);
-      transform: translateY(-1px);
-      box-shadow:
-        -8px 12px 32px rgba(240, 141, 19, 0.18),
-        8px 12px 32px rgba(73, 152, 255, 0.16);
-    }
-
-    .fallback-link:focus-visible {
-      outline: 3px solid rgba(139, 185, 255, 0.68);
-      outline-offset: 3px;
-    }
-
     @media (max-width: 520px) {
       .loading-card {
         padding: 22px 20px;
@@ -224,9 +191,6 @@
         animation-duration: 1.6s;
       }
 
-      .fallback-link {
-        transition: none;
-      }
     }
   </style>
 </head>
@@ -243,13 +207,6 @@
         For best results, use Google Chrome.
       </p>
 
-      <a
-        class="fallback-link"
-        href="https://script.google.com/macros/s/AKfycbxvCvHZn1aAK7Z26JLol_CC27Rx38OjDZ9c4Phm2jcrDkrPpIBXNtbDpHO-6YHIKU_mfw/exec"
-        target="_blank"
-        rel="noopener noreferrer">
-        Open Direct Link
-      </a>
     </div>
   </div>
 
