@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>IKONIX Portal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="theme-color" content="#030407">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --sun-gold: #f3a621;
+      --sun-bright: #ffc857;
+      --sun-deep: #f08d13;
+      --moon-blue: #4998ff;
+      --moon-light: #8bb9ff;
+      --dark: #030407;
+      --panel: #0b101b;
+      --text: #f8fafc;
+      --muted: #aebbd0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      min-height: 100%;
+      overflow: hidden;
+      background: var(--dark);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+    }
+
+    .app-frame {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+      background: var(--dark);
+    }
+
+    .loading-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 16%, rgba(243, 166, 33, 0.30), transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(73, 152, 255, 0.28), transparent 36%),
+        linear-gradient(135deg, #030407 0%, #070a11 50%, #071226 100%);
+      color: var(--text);
+      text-align: center;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+
+    .loading-screen::before,
+    .loading-screen::after {
+      content: "";
+      position: absolute;
+      width: min(62vw, 560px);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .loading-screen::before {
+      left: -24%;
+      bottom: -48%;
+      border: 1px solid rgba(255, 200, 87, 0.18);
+      box-shadow:
+        0 0 80px rgba(243, 166, 33, 0.12),
+        inset 0 0 80px rgba(243, 166, 33, 0.08);
+    }
+
+    .loading-screen::after {
+      right: -22%;
+      top: -46%;
+      border: 1px solid rgba(139, 185, 255, 0.18);
+      box-shadow:
+        0 0 80px rgba(73, 152, 255, 0.12),
+        inset 0 0 80px rgba(73, 152, 255, 0.08);
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-card {
+      position: relative;
+      z-index: 1;
+      width: min(100%, 460px);
+      padding: 28px;
+      border: 1px solid rgba(139, 185, 255, 0.22);
+      border-radius: 20px;
+      background:
+        linear-gradient(135deg, rgba(243, 166, 33, 0.08), transparent 38%),
+        linear-gradient(315deg, rgba(73, 152, 255, 0.10), transparent 42%),
+        rgba(7, 10, 17, 0.88);
+      box-shadow:
+        0 28px 80px rgba(0, 0, 0, 0.48),
+        -18px 0 50px rgba(243, 166, 33, 0.08),
+        18px 0 50px rgba(73, 152, 255, 0.08);
+      backdrop-filter: blur(14px);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 32px;
+      padding: 7px 13px;
+      margin-bottom: 16px;
+      border: 1px solid rgba(255, 200, 87, 0.48);
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(243, 166, 33, 0.16), rgba(73, 152, 255, 0.14));
+      color: var(--sun-bright);
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.10em;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-family: "Cinzel", "Times New Roman", serif;
+      font-size: clamp(24px, 5vw, 34px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: 0.03em;
+      background: linear-gradient(100deg, #ffffff 5%, var(--sun-bright) 48%, var(--moon-light) 92%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    p {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .loader {
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 20px;
+      border: 4px solid rgba(255, 255, 255, 0.13);
+      border-top-color: var(--sun-bright);
+      border-right-color: var(--moon-blue);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 8px rgba(73, 152, 255, 0.25));
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .fallback-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid rgba(255, 200, 87, 0.60);
+      border-radius: 10px;
+      background: linear-gradient(105deg, var(--sun-bright), var(--sun-deep) 54%, var(--moon-blue));
+      box-shadow: 0 12px 30px rgba(240, 141, 19, 0.17);
+      color: #05070c;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .fallback-link:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow:
+        -8px 12px 32px rgba(240, 141, 19, 0.18),
+        8px 12px 32px rgba(73, 152, 255, 0.16);
+    }
+
+    .fallback-link:focus-visible {
+      outline: 3px solid rgba(139, 185, 255, 0.68);
+      outline-offset: 3px;
+    }
+
+    @media (max-width: 520px) {
+      .loading-card {
+        padding: 22px 20px;
+        border-radius: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .loader {
+        animation-duration: 1.6s;
+      }
+
+      .fallback-link {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="loadingScreen" class="loading-screen">
+    <div class="loading-card">
+      <div class="badge">IKONIX Portal</div>
+      <div class="loader" aria-hidden="true"></div>
+
+      <h1>Loading IKONIX Portal</h1>
+
+      <p>
+        For best results, use Google Chrome.
+      </p>
+
+      <a
+        class="fallback-link"
+        href="https://script.google.com/macros/s/AKfycbxvCvHZn1aAK7Z26JLol_CC27Rx38OjDZ9c4Phm2jcrDkrPpIBXNtbDpHO-6YHIKU_mfw/exec"
+        target="_blank"
+        rel="noopener noreferrer">
+        Open Direct Link
+      </a>
+    </div>
+  </div>
+
+  <iframe
+    id="registrationFrame"
+    class="app-frame"
+    src="https://script.google.com/macros/s/AKfycbxvCvHZn1aAK7Z26JLol_CC27Rx38OjDZ9c4Phm2jcrDkrPpIBXNtbDpHO-6YHIKU_mfw/exec"
+    title="IKONIX Portal Member Registration"
+    allow="clipboard-read; clipboard-write; fullscreen"
+    allowfullscreen>
+  </iframe>
+
+  <script>
+    (function () {
+      const frame = document.getElementById("registrationFrame");
+      const loadingScreen = document.getElementById("loadingScreen");
+
+      function hideLoading() {
+        if (loadingScreen) {
+          loadingScreen.classList.add("hidden");
+        }
+      }
+
+      if (frame) {
+        frame.addEventListener("load", function () {
+          setTimeout(hideLoading, 500);
+        });
+      }
+
+      setTimeout(function () {
+        if (loadingScreen && !loadingScreen.classList.contains("hidden")) {
+          hideLoading();
+        }
+      }, 7000);
+    }());
+  </script>
+</body>
+</html>
